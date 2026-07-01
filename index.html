@@ -1,73 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-
-    <link rel="stylesheet" href="../Portfolio/portfolio.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Sanjaya Karki</title>
+  <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-     
-    <!---Navigation and Header-->
- <header>
-<div class="navbar">
-    <span>Sanjaya Karki</span>
-    <div Class="navlinks">
+  <!-- Navigation and Header -->
+  <header class="site-header">
+    <div class="navbar" role="navigation" aria-label="Primary">
+      <span class="brand">Sanjaya Karki</span>
 
+      <nav class="navlinks" aria-label="Section links">
         <ul class="links">
-              <li><a href="#bio">Bio</a></li>
-              <li><a href="#education">Education</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-link" href="#bio">Bio</a></li>
+          <li><a class="nav-link" href="#education">Education</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
-    <section id="bio"></section>
+      </nav>
     </div>
-</div>
- </header>
+  </header>
 
-
- <!---Image and content-->
- <main>
+  <!-- Image and content -->
+  <main>
     <div class="container">
-        <div class="image">
+      <div class="image" aria-hidden="true"></div>
 
-
-           </div>
-
-           <div class="content">
-            <h1>Hi, I am Sanjaya Karki</h1>
-            <section id="bio"></section>
-            <h1>About Me</h1>
-                 <p>Welcome to my portfolio website. I am a passionate developer with a keen interest in creating innovative solutions. Explore my work and get to know more about me.</p>
-
-            <section id="education"></section>
-               <h1>Education</h1>
-            <p>I have a strong educational background in computer science, which has equipped me with the necessary skills to excel in the field of software development. My academic journey has been marked by a commitment to learning and a drive to apply knowledge in practical scenarios.    </p>
-            <ul>
-                <li>High school - Axis vidyashram</li>
-                <li>Bachelor's Degree in Computer Science</li>
-                
-            </ul>
-            <section id="skills"></section>
-                <h1>Skills</h1>
-                <p>My skill set includes proficiency in various programming languages, frameworks, and tools. I am adept at problem-solving and have a strong foundation in algorithms and data structures. My skills enable me to develop efficient and scalable applications.</p>
-            
-                <ul>
-                    <li>JavaScript</li>
-                    <li>Python</li>
-                    <li>Html</li>
-                    <li>Sql</li>
-                </ul>
-            <section id="contact"></section>
-              <h1>Contact</h1>
-            <p>If you would like to get in touch with me, please feel free to reach out via email or connect with me on professional networking platforms. I am always open to discussing new opportunities and collaborations.</p>
-            
-            
+      <div class="content">
+        <div class="hero" data-reveal>
+          <h1 class="hero-title">Hi, I am Sanjaya Karki</h1>
+          <p class="hero-subtitle">Welcome to my portfolio website — I build clean, interactive and user-friendly solutions.</p>
         </div>
 
-    </div>
-</main>
+        <section id="bio" class="section" data-reveal>
+          <h2>About Me</h2>
+          <p>Welcome to my portfolio website. I am a passionate developer with a keen interest in creating innovative solutions. Explore my work and get to know more about me.</p>
+        </section>
 
+        <section id="education" class="section" data-reveal>
+          <h2>Education</h2>
+          <p>I have a strong educational background in computer science, which has equipped me with the necessary skills to excel in the field of software development. My academic journey has been marked by a commitment to learning and a drive to apply knowledge in practical scenarios.</p>
+          <ul>
+            <li>High school - Axis vidyashram</li>
+            <li>Bachelor's Degree in Computer Science</li>
+          </ul>
+        </section>
+
+        <section id="skills" class="section" data-reveal>
+          <h2>Skills</h2>
+          <p>My skill set includes proficiency in various programming languages, frameworks, and tools. I am adept at problem-solving and have a strong foundation in algorithms and data structures. My skills enable me to develop efficient and scalable applications.</p>
+          <ul class="skill-list">
+            <li class="skill">JavaScript</li>
+            <li class="skill">Python</li>
+            <li class="skill">HTML</li>
+            <li class="skill">SQL</li>
+          </ul>
+        </section>
+
+        <section id="contact" class="section" data-reveal>
+          <h2>Contact</h2>
+          <p>If you would like to get in touch with me, please feel free to reach out via email or connect with me on professional networking platforms. I am always open to discussing new opportunities and collaborations.</p>
+          <div class="contact-actions">
+            <a class="btn" href="mailto:your-email@example.com">Email Me</a>
+            <a class="btn btn-ghost" href="#">LinkedIn</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Smooth scroll + active link highlighting
+    const headerOffset = () => {
+      const header = document.querySelector('.navbar');
+      return header ? header.getBoundingClientRect().height : 0;
+    };
+
+    function smoothScrollTo(hash) {
+      const target = document.querySelector(hash);
+      if (!target) return;
+
+      const offset = headerOffset();
+      const y = target.getBoundingClientRect().top + window.pageYOffset - offset - 8;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const hash = a.getAttribute('href');
+      if (!hash || hash === '#') return;
+
+      e.preventDefault();
+      history.pushState(null, '', hash);
+      smoothScrollTo(hash);
+    });
+
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    function setActiveLink() {
+      const offset = headerOffset() + 10;
+      let currentId = '';
+
+      for (const link of navLinks) {
+        const section = document.querySelector(link.getAttribute('href'));
+        if (!section) continue;
+        const top = section.getBoundingClientRect().top;
+        if (top <= offset) currentId = section.id;
+      }
+
+      navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + currentId));
+    }
+
+    window.addEventListener('scroll', setActiveLink, { passive: true });
+    window.addEventListener('resize', setActiveLink);
+
+    // Reveal on scroll
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.15 });
+
+    revealEls.forEach(el => io.observe(el));
+
+    // Hero micro-interaction (subtle parallax on the image circle)
+    const image = document.querySelector('.image');
+    if (image) {
+      image.addEventListener('mousemove', (e) => {
+        const r = image.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width; // 0..1
+        const y = (e.clientY - r.top) / r.height; // 0..1
+
+        const dx = (x - 0.5) * 10;
+        const dy = (y - 0.5) * 10;
+        image.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      });
+
+      image.addEventListener('mouseleave', () => {
+        image.style.transform = 'translate3d(0,0,0)';
+      });
+    }
+
+    // Initial state
+    setActiveLink();
+    // If someone loads with a hash, scroll to it
+    if (window.location.hash) {
+      setTimeout(() => smoothScrollTo(window.location.hash), 0);
+    }
+  </script>
 </body>
 </html>
+
